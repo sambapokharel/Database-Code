@@ -1,0 +1,66 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="CinemaBookingSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Cinema Booking System</title>
+    <link href="Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-film sidebar-logo"></i>
+                <h2>CineBook</h2>
+                <p class="sidebar-subtitle">Ticket Booking System</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Dashboard</span>
+                    <a href="Default.aspx" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Basic Management</span>
+                    <a href="UserDetails.aspx" class="nav-link"><i class="fas fa-users"></i> User Details</a>
+                    <a href="TheaterCityHallDetails.aspx" class="nav-link"><i class="fas fa-building"></i> Theater/Hall Details</a>
+                    <a href="ShowtimesDetails.aspx" class="nav-link"><i class="fas fa-clock"></i> Showtimes</a>
+                    <a href="MovieDetails.aspx" class="nav-link"><i class="fas fa-video"></i> Movies</a>
+                    <a href="TicketDetails.aspx" class="nav-link"><i class="fas fa-ticket-alt"></i> Tickets</a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Reports & Queries</span>
+                    <a href="UserTicket.aspx" class="nav-link"><i class="fas fa-receipt"></i> User Tickets</a>
+                    <a href="TheaterCityHallMovie.aspx" class="nav-link"><i class="fas fa-theater-masks"></i> Theater Movies</a>
+                    <a href="MovieOccupancyPerformer.aspx" class="nav-link"><i class="fas fa-chart-bar"></i> Occupancy Report</a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 CineBook System</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title">
+                        <asp:ContentPlaceHolder ID="PageTitle" runat="server">Cinema Booking System</asp:ContentPlaceHolder>
+                    </h1>
+                </div>
+                <div class="top-bar-right">
+                    <span class="current-date"><i class="fas fa-calendar-alt"></i> <%= DateTime.Now.ToString("dddd, dd MMMM yyyy") %></span>
+                </div>
+            </header>
+            <div class="content-wrapper">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+        </main>
+    </form>
+</body>
+</html>
